@@ -1,0 +1,363 @@
+{
+  "info": {
+    "name": "AdminSena API",
+    "description": "Colección para probar todos los endpoints CRUD y GET de la API AdminSena. Importar en Postman y ejecutar. Base URL por defecto: http://127.0.0.1:8000/api (php artisan serve).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://127.0.0.1:8000/api" },
+    { "key": "areaId", "value": "1" },
+    { "key": "centerId", "value": "1" },
+    { "key": "teacherId", "value": "1" },
+    { "key": "courseId", "value": "1" },
+    { "key": "courseTeacherId", "value": "1" },
+    { "key": "computerId", "value": "1" },
+    { "key": "apprenticeId", "value": "1" }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "pm.request.headers.upsert({ key: 'Accept', value: 'application/json' });"
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "pm.test('Respuesta 2xx', function () { pm.expect(pm.response.code).to.be.within(200, 299); });",
+          "pm.test('Cuerpo JSON', function () { pm.expect(pm.response.json()).to.be.an('object').or.an('array'); });"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "Info",
+      "item": [
+        {
+          "name": "GET - Información de la API",
+          "request": { "method": "GET", "url": "{{baseUrl}}/" }
+        }
+      ]
+    },
+    {
+      "name": "Áreas",
+      "item": [
+        {
+          "name": "GET - Listar áreas",
+          "request": { "method": "GET", "url": "{{baseUrl}}/areas" }
+        },
+        {
+          "name": "GET - Listar áreas con cursos (included)",
+          "request": { "method": "GET", "url": "{{baseUrl}}/areas?included=courses,courses.teachers" }
+        },
+        {
+          "name": "GET - Filtrar áreas por nombre",
+          "request": { "method": "GET", "url": "{{baseUrl}}/areas?filter[name]=software" }
+        },
+        {
+          "name": "GET - Ordenar áreas descendente",
+          "request": { "method": "GET", "url": "{{baseUrl}}/areas?sort=-name" }
+        },
+        {
+          "name": "GET - Áreas paginadas",
+          "request": { "method": "GET", "url": "{{baseUrl}}/areas?perPage=1" }
+        },
+        {
+          "name": "GET - Ver área",
+          "request": { "method": "GET", "url": "{{baseUrl}}/areas/{{areaId}}" }
+        },
+        {
+          "name": "POST - Crear área",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Diseño gráfico\"\n}" },
+            "url": "{{baseUrl}}/areas"
+          }
+        },
+        {
+          "name": "PUT - Actualizar área",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Desarrollo de software actualizado\"\n}" },
+            "url": "{{baseUrl}}/areas/{{areaId}}"
+          }
+        },
+        {
+          "name": "DELETE - Eliminar área",
+          "request": { "method": "DELETE", "url": "{{baseUrl}}/areas/{{areaId}}" }
+        }
+      ]
+    },
+    {
+      "name": "Centros de formación",
+      "item": [
+        {
+          "name": "GET - Listar centros",
+          "request": { "method": "GET", "url": "{{baseUrl}}/training-centers" }
+        },
+        {
+          "name": "GET - Listar centros con cursos",
+          "request": { "method": "GET", "url": "{{baseUrl}}/training-centers?included=courses,teachers" }
+        },
+        {
+          "name": "GET - Ver centro",
+          "request": { "method": "GET", "url": "{{baseUrl}}/training-centers/{{centerId}}" }
+        },
+        {
+          "name": "POST - Crear centro",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Centro Medellín\",\n  \"location\": \"Medellín\"\n}" },
+            "url": "{{baseUrl}}/training-centers"
+          }
+        },
+        {
+          "name": "PUT - Actualizar centro",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"location\": \"Bogotá centro\"\n}" },
+            "url": "{{baseUrl}}/training-centers/{{centerId}}"
+          }
+        },
+        {
+          "name": "DELETE - Eliminar centro",
+          "request": { "method": "DELETE", "url": "{{baseUrl}}/training-centers/{{centerId}}" }
+        }
+      ]
+    },
+    {
+      "name": "Profesores",
+      "item": [
+        {
+          "name": "GET - Listar profesores",
+          "request": { "method": "GET", "url": "{{baseUrl}}/teachers" }
+        },
+        {
+          "name": "GET - Profesores con área y cursos",
+          "request": { "method": "GET", "url": "{{baseUrl}}/teachers?included=area,trainingCenter,courses" }
+        },
+        {
+          "name": "GET - Ver profesor",
+          "request": { "method": "GET", "url": "{{baseUrl}}/teachers/{{teacherId}}" }
+        },
+        {
+          "name": "POST - Crear profesor",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Laura Gómez\",\n  \"email\": \"laura@sena.edu.co\",\n  \"area_id\": 1,\n  \"training_center_id\": 1\n}" },
+            "url": "{{baseUrl}}/teachers"
+          }
+        },
+        {
+          "name": "PUT - Actualizar profesor",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Laura Gómez actualizada\"\n}" },
+            "url": "{{baseUrl}}/teachers/{{teacherId}}"
+          }
+        },
+        {
+          "name": "DELETE - Eliminar profesor",
+          "request": { "method": "DELETE", "url": "{{baseUrl}}/teachers/{{teacherId}}" }
+        }
+      ]
+    },
+    {
+      "name": "Cursos",
+      "item": [
+        {
+          "name": "GET - Listar cursos",
+          "request": { "method": "GET", "url": "{{baseUrl}}/courses" }
+        },
+        {
+          "name": "GET - Cursos con área y profesores",
+          "request": { "method": "GET", "url": "{{baseUrl}}/courses?included=area,trainingCenter,teachers,apprentices" }
+        },
+        {
+          "name": "GET - Filtrar curso por número",
+          "request": { "method": "GET", "url": "{{baseUrl}}/courses?filter[course_number]=001" }
+        },
+        {
+          "name": "GET - Ver curso",
+          "request": { "method": "GET", "url": "{{baseUrl}}/courses/{{courseId}}" }
+        },
+        {
+          "name": "POST - Crear curso",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"course_number\": \"002\",\n  \"day\": \"Martes\",\n  \"area_id\": 1,\n  \"training_center_id\": 1\n}" },
+            "url": "{{baseUrl}}/courses"
+          }
+        },
+        {
+          "name": "PUT - Actualizar curso",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"day\": \"Miércoles\"\n}" },
+            "url": "{{baseUrl}}/courses/{{courseId}}"
+          }
+        },
+        {
+          "name": "DELETE - Eliminar curso",
+          "request": { "method": "DELETE", "url": "{{baseUrl}}/courses/{{courseId}}" }
+        }
+      ]
+    },
+    {
+      "name": "Relación curso-profesor",
+      "item": [
+        {
+          "name": "GET - Listar relaciones",
+          "request": { "method": "GET", "url": "{{baseUrl}}/course-teachers" }
+        },
+        {
+          "name": "GET - Relaciones con curso y profesor",
+          "request": { "method": "GET", "url": "{{baseUrl}}/course-teachers?included=course,teacher" }
+        },
+        {
+          "name": "GET - Ver relación",
+          "request": { "method": "GET", "url": "{{baseUrl}}/course-teachers/{{courseTeacherId}}" }
+        },
+        {
+          "name": "POST - Crear relación",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"course_id\": 1,\n  \"teacher_id\": 1\n}" },
+            "url": "{{baseUrl}}/course-teachers"
+          }
+        },
+        {
+          "name": "PUT - Actualizar relación",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"teacher_id\": 2\n}" },
+            "url": "{{baseUrl}}/course-teachers/{{courseTeacherId}}"
+          }
+        },
+        {
+          "name": "DELETE - Eliminar relación",
+          "request": { "method": "DELETE", "url": "{{baseUrl}}/course-teachers/{{courseTeacherId}}" }
+        }
+      ]
+    },
+    {
+      "name": "Computadoras",
+      "item": [
+        {
+          "name": "GET - Listar computadoras",
+          "request": { "method": "GET", "url": "{{baseUrl}}/computers" }
+        },
+        {
+          "name": "GET - Computadoras con aprendices",
+          "request": { "method": "GET", "url": "{{baseUrl}}/computers?included=apprentices,apprentices.course" }
+        },
+        {
+          "name": "GET - Ver computadora",
+          "request": { "method": "GET", "url": "{{baseUrl}}/computers/{{computerId}}" }
+        },
+        {
+          "name": "POST - Crear computadora",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"number\": \"PC-03\",\n  \"brand\": \"Dell\"\n}" },
+            "url": "{{baseUrl}}/computers"
+          }
+        },
+        {
+          "name": "PUT - Actualizar computadora",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"brand\": \"Lenovo ThinkPad\"\n}" },
+            "url": "{{baseUrl}}/computers/{{computerId}}"
+          }
+        },
+        {
+          "name": "DELETE - Eliminar computadora",
+          "request": { "method": "DELETE", "url": "{{baseUrl}}/computers/{{computerId}}" }
+        }
+      ]
+    },
+    {
+      "name": "Aprendices",
+      "item": [
+        {
+          "name": "GET - Listar aprendices",
+          "request": { "method": "GET", "url": "{{baseUrl}}/apprentices" }
+        },
+        {
+          "name": "GET - Aprendices con curso y computadora",
+          "request": { "method": "GET", "url": "{{baseUrl}}/apprentices?included=course,computer,course.teachers" }
+        },
+        {
+          "name": "GET - Ver aprendiz",
+          "request": { "method": "GET", "url": "{{baseUrl}}/apprentices/{{apprenticeId}}" }
+        },
+        {
+          "name": "POST - Crear aprendiz",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"María Torres\",\n  \"email\": \"maria@example.com\",\n  \"cell_number\": \"3009876543\",\n  \"course_id\": 1,\n  \"computer_id\": 2\n}" },
+            "url": "{{baseUrl}}/apprentices"
+          }
+        },
+        {
+          "name": "PUT - Actualizar aprendiz",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"cell_number\": \"3110000000\"\n}" },
+            "url": "{{baseUrl}}/apprentices/{{apprenticeId}}"
+          }
+        },
+        {
+          "name": "DELETE - Eliminar aprendiz",
+          "request": { "method": "DELETE", "url": "{{baseUrl}}/apprentices/{{apprenticeId}}" }
+        }
+      ]
+    },
+    {
+      "name": "Consultas GET (relaciones)",
+      "item": [
+        {
+          "name": "GET - Áreas con cursos",
+          "request": { "method": "GET", "url": "{{baseUrl}}/consultas/areas-con-cursos" }
+        },
+        {
+          "name": "GET - Cursos con profesores",
+          "request": { "method": "GET", "url": "{{baseUrl}}/consultas/cursos-con-profesores" }
+        },
+        {
+          "name": "GET - Aprendices por curso",
+          "request": { "method": "GET", "url": "{{baseUrl}}/consultas/aprendices-por-curso" }
+        },
+        {
+          "name": "GET - Profesores por área",
+          "request": { "method": "GET", "url": "{{baseUrl}}/consultas/profesores-por-area" }
+        },
+        {
+          "name": "GET - Computadoras con aprendices",
+          "request": { "method": "GET", "url": "{{baseUrl}}/consultas/computadoras-con-aprendices" }
+        }
+      ]
+    }
+  ]
+}

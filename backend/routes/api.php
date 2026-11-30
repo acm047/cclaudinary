@@ -11,7 +11,7 @@ use App\Http\Controllers\trainingcenterController;
 use App\Http\Controllers\UploadController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/'3, function () {
+Route::get('/', function () {
     return response()->json([
         'message' => 'API AdminSena',
         'endpoints' => [

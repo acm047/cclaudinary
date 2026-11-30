@@ -19,7 +19,7 @@ return new class extends Migration
             $table->foreignId('course_id')->constrained('courses')->onDelete('cascade');
             $table->foreignId('computer_id')->nullable()->constrained('computers')->onDelete('set null');
             $table->timestamps();
-        });
+});
     }
 
     /**

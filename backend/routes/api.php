@@ -11,19 +11,7 @@ use App\Http\Controllers\trainingcenterController;
 use App\Http\Controllers\UploadController;
 use Illuminate\Support\Facades\Route;
 
-/*
-|--------------------------------------------------------------------------
-| API Routes
-|--------------------------------------------------------------------------
-|
-| Todas las rutas se registran bajo el prefijo /api (ver bootstrap/app.php).
-| Cada recurso expone los 5 métodos CRUD y, adicionalmente, los métodos GET
-| de consulta con relaciones (estilo api.bloger.test).
-|
-*/
-
-// Información general de la API
-Route::get('/', function () {
+Route::get('/'3, function () {
     return response()->json([
         'message' => 'API AdminSena',
         'endpoints' => [
@@ -40,10 +28,10 @@ Route::get('/', function () {
     ]);
 });
 
-// Subida de imagen a Cloudinary (multipart/form-data, campo "imagen")
+// Subida de la imagen a Cloudinary 
 Route::post('/upload-image', [UploadController::class, 'upload']);
 
-// CRUD completo (index, store, show, update, destroy) para cada tabla
+
 Route::apiResource('areas', AreaController::class);
 Route::apiResource('training-centers', trainingcenterController::class);
 Route::apiResource('teachers', teacherController::class);
@@ -52,7 +40,7 @@ Route::apiResource('course-teachers', courseteacherController::class);
 Route::apiResource('computers', ComputerController::class);
 Route::apiResource('apprentices', ApprenticeController::class);
 
-// Métodos GET adicionales (consultas con relaciones)
+// Metodos get
 Route::prefix('consultas')->group(function () {
     Route::get('areas-con-cursos', [ConsultasController::class, 'areasConCursos'])
         ->name('api.v1.consultas.areas-con-cursos');

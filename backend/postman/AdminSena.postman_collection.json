@@ -358,6 +358,25 @@
           "request": { "method": "GET", "url": "{{baseUrl}}/consultas/computadoras-con-aprendices" }
         }
       ]
+    },
+    {
+      "name": "Cloudinary",
+      "item": [
+        {
+          "name": "POST - Subir imagen",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "imagen", "type": "file", "src": [] }
+              ]
+            },
+            "url": "{{baseUrl}}/upload-image"
+          }
+        }
+      ]
     }
   ]
 }

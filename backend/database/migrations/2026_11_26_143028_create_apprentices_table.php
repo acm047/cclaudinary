@@ -13,6 +13,11 @@ return new class extends Migration
     {
         Schema::create('apprentices', function (Blueprint $table) {
             $table->id();
+            $table->string('name');
+            $table->string('email');
+            $table->string('cell_number');
+            $table->foreignId('course_id')->constrained('courses')->onDelete('cascade');
+            $table->foreignId('computer_id')->nullable()->constrained('computers')->onDelete('set null');
             $table->timestamps();
         });
     }

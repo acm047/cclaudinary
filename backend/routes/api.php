@@ -8,6 +8,7 @@ use App\Http\Controllers\courseController;
 use App\Http\Controllers\courseteacherController;
 use App\Http\Controllers\teacherController;
 use App\Http\Controllers\trainingcenterController;
+use App\Http\Controllers\UploadController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -34,9 +35,13 @@ Route::get('/', function () {
             'computers',
             'apprentices',
             'consultas',
+            'upload-image',
         ],
     ]);
 });
+
+// Subida de imagen a Cloudinary (multipart/form-data, campo "imagen")
+Route::post('/upload-image', [UploadController::class, 'upload']);
 
 // CRUD completo (index, store, show, update, destroy) para cada tabla
 Route::apiResource('areas', AreaController::class);

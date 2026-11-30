@@ -10,11 +10,14 @@ export default function App() {
   const [form, setForm] = useState({})
   const [editingId, setEditingId] = useState(null)
   const [error, setError] = useState('')
+  const [image, setImage] = useState(null)
+  const [imageUrl, setImageUrl] = useState('')
+  const [publicId, setPublicId] = useState('')
+  const [uploading, setUploading] = useState(false)
 
   async function load(endpoint = entity.endpoint) {
     try {
       setRows(await apiFetch(endpoint))
-      setError('')
     } catch (err) {
       setError(err.message)
     }
@@ -30,6 +33,7 @@ export default function App() {
     setRows([])
     setForm({})
     setEditingId(null)
+    setError('')
     load(entities.find((item) => item.key === nextKey).endpoint)
   }
 
@@ -40,6 +44,7 @@ export default function App() {
       const value = form[field.name] ?? ''
       body[field.name] = field.type === 'number' ? (value === '' ? null : Number(value)) : value
     }
+    setError('')
     try {
       await apiFetch(entity.endpoint + (editingId ? `/${editingId}` : ''), {
         method: editingId ? 'PUT' : 'POST',
@@ -55,6 +60,7 @@ export default function App() {
 
   async function remove(id) {
     if (!window.confirm('¿Eliminar este registro?')) return
+    setError('')
     try {
       await apiFetch(`${entity.endpoint}/${id}`, { method: 'DELETE' })
       load()
@@ -66,6 +72,23 @@ export default function App() {
   function edit(row) {
     setEditingId(row.id)
     setForm(Object.fromEntries(entity.fields.map((field) => [field.name, row[field.name] ?? ''])))
+  }
+
+  async function uploadImage() {
+    if (!image) return
+    setError('')
+    setUploading(true)
+    const data = new FormData()
+    data.append('imagen', image)
+    try {
+      const result = await apiFetch('/upload-image', { method: 'POST', body: data })
+      setImageUrl(result.url)
+      setPublicId(result.public_id || '')
+    } catch (err) {
+      setError(err.message)
+    } finally {
+      setUploading(false)
+    }
   }
 
   return (
@@ -83,6 +106,25 @@ export default function App() {
       </label>
 
       {error && <p className="error">{error}</p>}
+
+      <section className="upload">
+        <h2>Adjuntar imagen</h2>
+        <input
+          type="file"
+          accept="image/png,image/jpeg,image/webp"
+          onChange={(event) => setImage(event.target.files?.[0] || null)}
+        />
+        <button type="button" onClick={uploadImage} disabled={!image || uploading}>
+          {uploading ? 'Subiendo...' : 'Subir a Cloudinary'}
+        </button>
+        {imageUrl && (
+          <div className="upload-result">
+            <img src={imageUrl} alt="Imagen subida" />
+            <p><a href={imageUrl} target="_blank" rel="noreferrer">Ver imagen</a></p>
+            <code>{publicId}</code>
+          </div>
+        )}
+      </section>
 
       <form className="form" onSubmit={save}>
         <h2>{editingId ? 'Editar' : 'Nuevo'} {entity.singular}</h2>

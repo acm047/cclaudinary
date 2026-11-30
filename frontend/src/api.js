@@ -6,6 +6,7 @@ export const API_URL = (
 
 export async function apiFetch(path, options = {}) {
   const { body, headers, ...rest } = options
+  const isFormData = typeof FormData !== 'undefined' && body instanceof FormData
 
   let response
   try {
@@ -13,10 +14,10 @@ export async function apiFetch(path, options = {}) {
       ...rest,
       headers: {
         Accept: 'application/json',
-        ...(body !== undefined ? { 'Content-Type': 'application/json' } : {}),
+        ...(!isFormData && body !== undefined ? { 'Content-Type': 'application/json' } : {}),
         ...headers,
       },
-      ...(body !== undefined ? { body: JSON.stringify(body) } : {}),
+      ...(body !== undefined ? { body: isFormData ? body : JSON.stringify(body) } : {}),
     })
   } catch {
     throw new Error(

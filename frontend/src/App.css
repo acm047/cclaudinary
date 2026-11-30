@@ -95,3 +95,42 @@ button {
   padding: 6px 10px;
   font-size: 13px;
 }
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.upload {
+  background: #fff;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  padding: 14px;
+  margin-bottom: 20px;
+}
+
+.upload h2 {
+  margin: 0 0 10px;
+  font-size: 15px;
+}
+
+.upload input {
+  display: block;
+  margin-bottom: 10px;
+}
+
+.upload-result {
+  margin-top: 12px;
+}
+
+.upload-result img {
+  max-width: 220px;
+  max-height: 160px;
+  display: block;
+  border: 1px solid #ccc;
+}
+
+.upload-result code {
+  font-size: 12px;
+  word-break: break-all;
+}
